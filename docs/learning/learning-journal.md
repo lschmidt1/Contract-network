@@ -41,6 +41,28 @@ This journal documents our complete learning journey building a worker registrat
 - ✅ Package management and optimization
 - ✅ Installation commands for all technologies
 
+### **Session 3: Database Fundamentals**
+**Date**: [Current Date]
+**Topics Covered**:
+- ✅ SQL basics and database concepts
+- ✅ Database table design for worker platform
+- ✅ PostgreSQL data types and constraints
+- ✅ Database structure planning
+- ✅ Learning approach: Step-by-step with explanations
+
+**Key Learnings**:
+- SQL is the language to communicate with databases
+- Database tables are like smart spreadsheets
+- Data types: SERIAL, VARCHAR, TEXT, DECIMAL, BOOLEAN, TIMESTAMP
+- Constraints: PRIMARY KEY, NOT NULL, UNIQUE, DEFAULT
+- Database design starts with understanding the data structure
+
+**Current Status**:
+- Learning SQL fundamentals from scratch
+- Designing database schema for worker platform
+- Understanding data types and constraints
+- Ready to move to PostgreSQL setup and Prisma ORM
+
 **Key Learnings**:
 - TypeScript vs JavaScript fundamental differences
 - Server Components vs Client Components in Next.js
