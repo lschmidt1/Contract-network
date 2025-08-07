@@ -59,10 +59,54 @@ contract-network/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-- Git
-- PostgreSQL (local or cloud)
+
+#### **Install Node.js**
+```bash
+# Download from https://nodejs.org/
+# Or use nvm (Node Version Manager)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+nvm install 18
+nvm use 18
+
+# Verify installation
+node --version  # Should be v18.x.x or higher
+npm --version   # Should be 9.x.x or higher
+```
+
+#### **Install Git**
+```bash
+# macOS (using Homebrew)
+brew install git
+
+# Ubuntu/Debian
+sudo apt update
+sudo apt install git
+
+# Windows
+# Download from https://git-scm.com/download/win
+
+# Verify installation
+git --version
+```
+
+#### **Install PostgreSQL**
+```bash
+# macOS (using Homebrew)
+brew install postgresql
+brew services start postgresql
+
+# Ubuntu/Debian
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+sudo systemctl start postgresql
+sudo systemctl enable postgresql
+
+# Windows
+# Download from https://www.postgresql.org/download/windows/
+
+# Docker
+docker run --name postgres -e POSTGRES_PASSWORD=password -p 5432:5432 -d postgres
+```
 
 ### Installation
 

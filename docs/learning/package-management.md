@@ -34,6 +34,23 @@ A **bundler** takes your source code and dependencies, then packages them into o
 
 ## 📊 Package Management Deep Dive
 
+### **Installation**
+```bash
+# npm (comes with Node.js)
+# Download Node.js from https://nodejs.org/
+
+# yarn
+npm install -g yarn
+
+# pnpm
+npm install -g pnpm
+
+# Verify installations
+npm --version
+yarn --version
+pnpm --version
+```
+
 ### npm vs yarn vs pnpm
 
 | Feature | npm | yarn | pnpm |

@@ -14,6 +14,16 @@ When choosing our tech stack, we prioritized:
 ## 🎨 Frontend Stack
 
 ### Next.js 14
+**Installation:**
+```bash
+# Create new Next.js project
+npx create-next-app@latest frontend --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
+
+# Or add to existing project
+npm install next@latest react@latest react-dom@latest
+npm install --save-dev @types/react @types/react-dom
+```
+
 **Why Next.js?**
 - **Most Popular React Framework** - 100k+ stars on GitHub
 - **App Router** - Latest React patterns with server components
@@ -30,6 +40,15 @@ When choosing our tech stack, we prioritized:
 - Built-in TypeScript support
 
 ### TypeScript
+**Installation:**
+```bash
+# Install TypeScript
+npm install --save-dev typescript
+
+# Install for specific project
+npm install --save-dev typescript @types/node
+```
+
 **Why TypeScript?**
 - **Type Safety** - Catches errors at compile time
 - **Better IDE Support** - Autocomplete, refactoring
@@ -38,6 +57,18 @@ When choosing our tech stack, we prioritized:
 - **Same Language** - Frontend and backend can share types
 
 ### Tailwind CSS
+**Installation:**
+```bash
+# Install Tailwind CSS
+npm install -D tailwindcss postcss autoprefixer
+
+# Initialize Tailwind
+npx tailwindcss init -p
+
+# Or with Next.js (included in create-next-app)
+npx create-next-app@latest my-app --tailwind
+```
+
 **Why Tailwind?**
 - **Utility-First** - Rapid development with pre-built classes
 - **Consistent Design** - Built-in design system
@@ -46,6 +77,15 @@ When choosing our tech stack, we prioritized:
 - **Great Documentation** - Excellent learning resources
 
 ### React Hook Form
+**Installation:**
+```bash
+# Install React Hook Form
+npm install react-hook-form
+
+# With validation (optional)
+npm install @hookform/resolvers zod
+```
+
 **Why React Hook Form?**
 - **Performance** - Minimal re-renders
 - **TypeScript Support** - Full type safety
@@ -53,6 +93,12 @@ When choosing our tech stack, we prioritized:
 - **Easy Integration** - Works well with Tailwind and other libraries
 
 ### Zustand
+**Installation:**
+```bash
+# Install Zustand
+npm install zustand
+```
+
 **Why Zustand?**
 - **Lightweight** - Only 2.5kb
 - **Simple API** - Easy to learn and use
@@ -63,6 +109,19 @@ When choosing our tech stack, we prioritized:
 ## ⚙️ Backend Stack
 
 ### Node.js
+**Installation:**
+```bash
+# Download from https://nodejs.org/
+# Or use nvm (Node Version Manager)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+nvm install 18
+nvm use 18
+
+# Verify installation
+node --version
+npm --version
+```
+
 **Why Node.js?**
 - **JavaScript Everywhere** - Same language as frontend
 - **Huge Ecosystem** - npm has millions of packages
@@ -71,6 +130,19 @@ When choosing our tech stack, we prioritized:
 - **Scalable** - Event-driven, non-blocking I/O
 
 ### Express.js
+**Installation:**
+```bash
+# Install Express.js
+npm install express
+
+# Install TypeScript types
+npm install --save-dev @types/express
+
+# Install additional middleware
+npm install cors helmet morgan dotenv
+npm install --save-dev @types/cors @types/morgan
+```
+
 **Why Express.js?**
 - **Most Popular** - Industry standard for Node.js
 - **Simple & Flexible** - Easy to learn and extend
@@ -79,6 +151,21 @@ When choosing our tech stack, we prioritized:
 - **Large Community** - Lots of tutorials and help available
 
 ### Prisma
+**Installation:**
+```bash
+# Install Prisma
+npm install prisma @prisma/client
+
+# Initialize Prisma
+npx prisma init
+
+# Generate Prisma Client
+npx prisma generate
+
+# Push schema to database
+npx prisma db push
+```
+
 **Why Prisma?**
 - **Type-Safe** - Auto-generated types from schema
 - **Modern ORM** - Better than older alternatives like Sequelize
@@ -87,6 +174,25 @@ When choosing our tech stack, we prioritized:
 - **Migration System** - Version-controlled database changes
 
 ### PostgreSQL
+**Installation:**
+```bash
+# macOS (using Homebrew)
+brew install postgresql
+brew services start postgresql
+
+# Ubuntu/Debian
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+sudo systemctl start postgresql
+sudo systemctl enable postgresql
+
+# Windows
+# Download from https://www.postgresql.org/download/windows/
+
+# Docker
+docker run --name postgres -e POSTGRES_PASSWORD=password -p 5432:5432 -d postgres
+```
+
 **Why PostgreSQL?**
 - **Most Popular** - Industry standard for production apps
 - **Feature Rich** - JSON support, full-text search, etc.

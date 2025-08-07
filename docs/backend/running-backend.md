@@ -4,9 +4,29 @@
 This guide explains how to run the Contract Network backend server in different modes and how to test the API endpoints.
 
 ## 📋 Prerequisites
-- Node.js installed (v18+)
-- npm or yarn package manager
-- All dependencies installed (`npm install`)
+
+### **Install Node.js**
+```bash
+# Download from https://nodejs.org/
+# Or use nvm (Node Version Manager)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+nvm install 18
+nvm use 18
+
+# Verify installation
+node --version  # Should be v18.x.x or higher
+npm --version   # Should be 9.x.x or higher
+```
+
+### **Install Dependencies**
+```bash
+cd backend
+npm install
+
+# Or install individually
+npm install express cors helmet morgan dotenv
+npm install --save-dev typescript @types/node @types/express @types/cors @types/morgan
+```
 
 ## 🎯 Running Options
 
