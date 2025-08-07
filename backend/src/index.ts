@@ -1,7 +1,7 @@
 /**
  * @fileoverview Main server file for Worker Registration Platform Backend
  * @description Express.js server with TypeScript, middleware setup, and basic routing
- * @author Your Name
+ * @author Leandro Schmidt
  * @version 1.0.0
  */
 
