@@ -48,6 +48,37 @@ This journal documents our complete learning journey building a worker registrat
 - ✅ Database table design for worker platform
 - ✅ PostgreSQL data types and constraints
 - ✅ Database structure planning
+
+### **Session 4: Backend Architecture & Service Layer** ⭐ **NEW**
+**Date**: [Current Date]
+**Topics Covered**:
+- ✅ PostgreSQL installation and setup
+- ✅ Database connection configuration
+- ✅ Service Layer pattern vs traditional MVC
+- ✅ TypeScript compilation process (src vs dist)
+- ✅ Real database integration replacing mock data
+- ✅ Coding challenges and hands-on practice
+- ✅ Backend architecture patterns explained
+
+**Key Learnings**:
+- **Service Layer pattern**: Modern approach combining business logic + database operations
+- **src/ vs dist/**: Source TypeScript files vs compiled JavaScript output
+- **Build process**: tsc compiler transforms TypeScript to JavaScript for Node.js execution
+- **Architecture layers**: Routes → Controllers → Services → Database
+- **Never edit dist/ folder**: It's auto-generated and disposable
+
+**Technical Achievements**:
+- ✅ Successfully connected backend to PostgreSQL database
+- ✅ Implemented WorkerService class with CRUD operations
+- ✅ Replaced all mock data with real database queries
+- ✅ Built working API with type safety and error handling
+- ✅ Completed first hands-on coding challenge
+
+**Challenges Solved**:
+- File casing issues with imports (WorkerService.ts vs workerService.ts)
+- TypeScript type compatibility (AvailabilitySchedule interface)
+- Database connection configuration and environment variables
+- Understanding the difference between Models and Services patterns
 - ✅ Learning approach: Step-by-step with explanations
 
 **Key Learnings**:
@@ -274,6 +305,9 @@ contract-network/
 - `docs/learning/typescript-basics.md` - Complete TypeScript guide
 - `docs/learning/server-side-rendering.md` - SSR with Next.js 14
 - `docs/learning/infrastructure-devops.md` - Docker & CI/CD
+- `docs/learning/backend-architecture.md` - **NEW** Backend architecture patterns ⭐
+- `docs/learning/database-fundamentals.md` - Database concepts and SQL
+- `docs/learning/coding-challenges.md` - Hands-on coding exercises
 - `docs/backend/middleware-explanation.md` - Middleware details
 - `docs/learning/package-management.md` - Package management
 - `docs/api/worker-api.md` - API documentation
