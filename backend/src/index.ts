@@ -22,7 +22,7 @@ import workerRoutes from './routes/workers';
 // import { authMiddleware } from './middleware/auth';
 
 // Import database connection
-// import { connectDB } from './utils/database';
+import { testConnection } from './config/database';
 
 // Import types
 import { CustomError } from './types/error';
@@ -100,8 +100,14 @@ app.use((error: CustomError, req: Request, res: Response, next: NextFunction) =>
 // Start server
 const startServer = async () => {
   try {
-    // Connect to database (we'll implement this later)
-    // await connectDB();
+    // Test database connection
+    console.log('🔌 Testing database connection...');
+    const dbConnected = await testConnection();
+    
+    if (!dbConnected) {
+      console.error('❌ Database connection failed. Please check your configuration.');
+      process.exit(1);
+    }
     
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
