@@ -17,6 +17,7 @@ import {
   VerificationLevel
 } from '../types/worker';
 import { ValidationError, NotFoundError } from '../types/error';
+import workerService from '../services/workerService';
 
 /**
  * Worker controller class
@@ -146,93 +147,17 @@ export class WorkerController {
         limit: req.query.limit ? parseInt(req.query.limit as string) : 10
       };
       
-      // TODO: Add database integration
-      // For now, return mock data
-      const mockWorkers: WorkerProfile[] = [
-        {
-          id: 'worker_1',
-          userId: 'user_1',
-          businessName: 'Juan Electricista',
-          description: 'Electricista profesional con 10 años de experiencia',
-          phone: '+54 9 11 1234-5678',
-          address: 'Av. Corrientes 1234',
-          city: 'Buenos Aires',
-          province: 'Buenos Aires',
-          postalCode: '1043',
-          hourlyRate: 2500,
-          isVerified: true,
-          isAvailable: true,
-          rating: 4.8,
-          totalReviews: 45,
-          verificationLevel: VerificationLevel.VERIFIED,
-          services: [
-            {
-              id: 'service_1',
-              workerId: 'worker_1',
-              category: ServiceCategory.ELECTRICIAN,
-              experienceYears: 10,
-              isVerified: true
-            }
-          ],
-          availability: {
-            monday: [{ startTime: '08:00', endTime: '18:00', isAvailable: true }],
-            tuesday: [{ startTime: '08:00', endTime: '18:00', isAvailable: true }],
-            wednesday: [{ startTime: '08:00', endTime: '18:00', isAvailable: true }],
-            thursday: [{ startTime: '08:00', endTime: '18:00', isAvailable: true }],
-            friday: [{ startTime: '08:00', endTime: '18:00', isAvailable: true }],
-            saturday: [{ startTime: '08:00', endTime: '14:00', isAvailable: true }],
-            sunday: [{ startTime: '09:00', endTime: '13:00', isAvailable: false }]
-          },
-          createdAt: new Date('2024-01-01'),
-          updatedAt: new Date()
-        },
-        {
-          id: 'worker_2',
-          userId: 'user_2',
-          businessName: 'Plomería Express',
-          description: 'Servicios de plomería 24/7',
-          phone: '+54 9 11 9876-5432',
-          address: 'Calle Florida 567',
-          city: 'Buenos Aires',
-          province: 'Buenos Aires',
-          postalCode: '1005',
-          hourlyRate: 3000,
-          isVerified: true,
-          isAvailable: true,
-          rating: 4.6,
-          totalReviews: 32,
-          verificationLevel: VerificationLevel.VERIFIED,
-          services: [
-            {
-              id: 'service_2',
-              workerId: 'worker_2',
-              category: ServiceCategory.PLUMBER,
-              experienceYears: 8,
-              isVerified: true
-            }
-          ],
-          availability: {
-            monday: [{ startTime: '00:00', endTime: '23:59', isAvailable: true }],
-            tuesday: [{ startTime: '00:00', endTime: '23:59', isAvailable: true }],
-            wednesday: [{ startTime: '00:00', endTime: '23:59', isAvailable: true }],
-            thursday: [{ startTime: '00:00', endTime: '23:59', isAvailable: true }],
-            friday: [{ startTime: '00:00', endTime: '23:59', isAvailable: true }],
-            saturday: [{ startTime: '00:00', endTime: '23:59', isAvailable: true }],
-            sunday: [{ startTime: '00:00', endTime: '23:59', isAvailable: true }]
-          },
-          createdAt: new Date('2024-02-01'),
-          updatedAt: new Date()
-        }
-      ];
+      // Use our new WorkerService instead of mock data!
+      const workers = await workerService.getAllWorkers(filters);
       
       const response: WorkerListResponse = {
         success: true,
-        data: mockWorkers,
+        data: workers,
         pagination: {
           page: filters.page || 1,
           limit: filters.limit || 10,
-          total: mockWorkers.length,
-          totalPages: Math.ceil(mockWorkers.length / (filters.limit || 10))
+          total: workers.length,
+          totalPages: Math.ceil(workers.length / (filters.limit || 10))
         },
         timestamp: new Date().toISOString()
       };
