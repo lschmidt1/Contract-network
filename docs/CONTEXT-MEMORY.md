@@ -71,6 +71,7 @@ backend/src/
 ### **Essential Docs**
 - `docs/learning/learning-journal.md` - **MAIN CONTEXT** ⭐
 - `docs/learning/backend-architecture.md` - Architecture patterns
+- `docs/learning/project-startup-strategy.md` - **NEW** Business approach order ⭐
 - `docs/learning/database-fundamentals.md` - SQL and DB concepts
 - `docs/learning/coding-challenges.md` - Hands-on exercises
 - `docs/learning/typescript-basics.md` - TypeScript guide

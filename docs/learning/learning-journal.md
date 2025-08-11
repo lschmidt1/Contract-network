@@ -313,7 +313,8 @@ contract-network/
 - `docs/learning/typescript-basics.md` - Complete TypeScript guide
 - `docs/learning/server-side-rendering.md` - SSR with Next.js 14
 - `docs/learning/infrastructure-devops.md` - Docker & CI/CD
-- `docs/learning/backend-architecture.md` - **NEW** Backend architecture patterns ⭐
+- `docs/learning/backend-architecture.md` - Backend architecture patterns
+- `docs/learning/project-startup-strategy.md` - **NEW** Business approach order ⭐
 - `docs/learning/database-fundamentals.md` - Database concepts and SQL
 - `docs/learning/coding-challenges.md` - Hands-on coding exercises
 - `docs/backend/middleware-explanation.md` - Middleware details
