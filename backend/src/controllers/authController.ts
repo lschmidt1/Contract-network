@@ -24,40 +24,52 @@ export class AuthController {
    */
   static async registerUser(req: Request, res: Response) {
     try {
-      const userData: UserRegistrationRequest = req.body;
+      const { email, password, firstName, lastName, role, phone, dni } = req.body;
 
-      // Call service to register user
-      const result = await authService.registerUser(userData);
-
-      // Return success response
-      return res.status(201).json({
-        success: true,
-        data: {
-          user: result.user,
-          tokens: result.tokens
-        },
-        message: 'User registered successfully'
-      });
-
-    } catch (error) {
-      console.error('Registration error in controller:', error);
-
-      if (error instanceof ValidationError) {
+      // Validate required fields
+      if (!email || !password || !firstName || !lastName || !role) {
         return res.status(400).json({
           success: false,
-          error: error.message,
+          error: 'Missing required fields',
           code: 'VALIDATION_ERROR'
         });
       }
 
-      if (error instanceof DatabaseError) {
-        return res.status(500).json({
-          success: false,
-          error: 'Failed to register user. Please try again.',
-          code: 'DATABASE_ERROR'
-        });
-      }
+      // Register user
+      const result = await authService.registerUser({
+        email,
+        password,
+        firstName,
+        lastName,
+        role,
+        phone,
+        dni
+      });
 
+      const { user, tokens } = result;
+      const { accessToken, refreshToken } = tokens;
+
+      // Set access token as HttpOnly cookie
+      res.cookie('accessToken', accessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production', // Only HTTPS in production
+        sameSite: 'strict',
+        maxAge: 15 * 60 * 1000, // 15 minutes
+        path: '/'
+      });
+
+      // Return user data and refresh token (not access token)
+      return res.status(201).json({
+        success: true,
+        data: {
+          user,
+          refreshToken, // Only refresh token in response
+          expiresIn: '15m'
+        },
+        message: 'User registered successfully'
+      });
+    } catch (error) {
+      console.error('Registration error:', error);
       return res.status(500).json({
         success: false,
         error: 'Internal server error',
@@ -72,48 +84,44 @@ export class AuthController {
    */
   static async loginUser(req: Request, res: Response) {
     try {
-      const loginData: UserLoginRequest = req.body;
+      const { email, password } = req.body;
 
-      // Call service to authenticate user
-      const result = await authService.loginUser(loginData);
-
-      // Return success response
-      return res.status(200).json({
-        success: true,
-        data: {
-          user: result.user,
-          tokens: result.tokens
-        },
-        message: 'Login successful'
-      });
-
-    } catch (error) {
-      console.error('Login error in controller:', error);
-
-      if (error instanceof ValidationError) {
+      // Validate required fields
+      if (!email || !password) {
         return res.status(400).json({
           success: false,
-          error: error.message,
+          error: 'Email and password are required',
           code: 'VALIDATION_ERROR'
         });
       }
 
-      if (error instanceof AuthenticationError) {
-        return res.status(401).json({
-          success: false,
-          error: error.message,
-          code: 'AUTHENTICATION_ERROR'
-        });
-      }
+      // Login user
+      const result = await authService.loginUser({ email, password });
 
-      if (error instanceof DatabaseError) {
-        return res.status(500).json({
-          success: false,
-          error: 'Authentication failed. Please try again.',
-          code: 'DATABASE_ERROR'
-        });
-      }
+      const { user, tokens } = result;
+      const { accessToken, refreshToken } = tokens;
 
+      // Set access token as HttpOnly cookie
+      res.cookie('accessToken', accessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        maxAge: 15 * 60 * 1000, // 15 minutes
+        path: '/'
+      });
+
+      // Return user data and refresh token (not access token)
+      return res.status(200).json({
+        success: true,
+        data: {
+          user,
+          refreshToken, // Only refresh token in response
+          expiresIn: '15m'
+        },
+        message: 'Login successful'
+      });
+    } catch (error) {
+      console.error('Login error:', error);
       return res.status(500).json({
         success: false,
         error: 'Internal server error',
@@ -288,35 +296,38 @@ export class AuthController {
         return res.status(400).json({
           success: false,
           error: 'Refresh token is required',
-          code: 'MISSING_REFRESH_TOKEN'
+          code: 'VALIDATION_ERROR'
         });
       }
 
-      // Call service to refresh token
+      // Validate refresh token and get new access token
       const result = await authService.refreshToken(refreshToken);
+      const { accessToken, refreshToken: newRefreshToken } = result.tokens;
 
-      // Return success response
-      return res.status(200).json({
-        success: true,
-        data: result.tokens,
-        message: 'Token refreshed successfully'
+      // Set new access token as HttpOnly cookie
+      res.cookie('accessToken', accessToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        maxAge: 15 * 60 * 1000, // 15 minutes
+        path: '/'
       });
 
+      // Return new refresh token
+      return res.status(200).json({
+        success: true,
+        data: {
+          refreshToken: newRefreshToken,
+          expiresIn: '15m'
+        },
+        message: 'Token refreshed successfully'
+      });
     } catch (error) {
-      console.error('Token refresh error in controller:', error);
-
-      if (error instanceof AuthenticationError) {
-        return res.status(401).json({
-          success: false,
-          error: error.message,
-          code: 'AUTHENTICATION_ERROR'
-        });
-      }
-
+      console.error('Token refresh error:', error);
       return res.status(500).json({
         success: false,
-        error: 'Failed to refresh token',
-        code: 'TOKEN_REFRESH_ERROR'
+        error: 'Internal server error',
+        code: 'INTERNAL_ERROR'
       });
     }
   }
@@ -328,25 +339,29 @@ export class AuthController {
   static async logoutUser(req: AuthenticatedRequest, res: Response) {
     try {
       // In a stateless JWT system, logout is handled client-side
-      // But we can log the logout event and add the token to a blacklist if needed
-      
+      // But we can log the logout event for audit purposes
       const userId = req.user?.userId || 'unknown';
       console.log(`🔓 [LOGOUT] User ${userId} logged out`);
 
-      // Return success response
+      // Clear the HttpOnly cookie
+      res.clearCookie('accessToken', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        path: '/'
+      });
+
       return res.status(200).json({
         success: true,
         data: { message: 'Logged out successfully' },
-        message: 'Logged out successfully'
+        message: 'Logout successful'
       });
-
     } catch (error) {
-      console.error('Logout error in controller:', error);
-
+      console.error('Logout error:', error);
       return res.status(500).json({
         success: false,
-        error: 'Logout failed',
-        code: 'LOGOUT_ERROR'
+        error: 'Internal server error',
+        code: 'INTERNAL_ERROR'
       });
     }
   }

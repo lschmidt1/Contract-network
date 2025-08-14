@@ -35,26 +35,48 @@ A modern full-stack platform for registering and managing service workers (elect
 - **Railway/Render** - Backend deployment
 - **GitHub Actions** - CI/CD
 
-## 📁 Project Structure
+## 📁 Project Structure (Monorepo)
 
 ```
 contract-network/
-├── frontend/                 # Next.js frontend application
-│   ├── app/                 # App Router pages
-│   ├── components/          # Reusable components
-│   ├── lib/                # Utilities and configurations
-│   └── types/              # TypeScript type definitions
-├── backend/                 # Node.js backend API
+├── package.json              # Root workspace configuration
+├── .gitignore               # Git ignore rules
+├── README.md                # Project overview
+├── docs/                    # Documentation
+│   ├── README.md
+│   ├── backend/
+│   ├── frontend/
+│   └── learning/
+├── backend/                 # Backend application
+│   ├── package.json         # Backend dependencies
 │   ├── src/
-│   │   ├── controllers/    # Route handlers
-│   │   ├── middleware/     # Custom middleware
-│   │   ├── models/         # Database models
-│   │   ├── routes/         # API routes
-│   │   └── utils/          # Utility functions
-│   └── prisma/             # Database schema and migrations
-├── docs/                   # Documentation
-└── docker/                 # Docker configurations
+│   │   ├── controllers/     # Route handlers
+│   │   ├── middleware/      # Custom middleware
+│   │   ├── services/        # Business logic
+│   │   ├── routes/          # API routes
+│   │   ├── types/           # TypeScript types
+│   │   └── config/          # Configuration files
+│   ├── env.example          # Environment variables template
+│   └── tsconfig.json        # TypeScript configuration
+├── frontend/                # Frontend application
+│   ├── package.json         # Frontend dependencies
+│   ├── src/
+│   │   ├── app/             # Next.js App Router pages
+│   │   ├── components/      # Reusable components
+│   │   ├── services/        # API services
+│   │   ├── stores/          # State management
+│   │   └── types/           # TypeScript types
+│   ├── env.example          # Environment variables template
+│   └── tsconfig.json        # TypeScript configuration
+└── scripts/                 # Build and deployment scripts
 ```
+
+### **Why Monorepo?**
+- **Clean separation** of frontend and backend dependencies
+- **Independent deployment** (backend to Railway, frontend to Vercel)
+- **Team autonomy** - different teams can work independently
+- **Better performance** - smaller node_modules and faster builds
+- **Scalable architecture** - easy to add more services later
 
 ## 🚀 Getting Started
 
@@ -116,24 +138,52 @@ docker run --name postgres -e POSTGRES_PASSWORD=password -p 5432:5432 -d postgre
    cd contract-network
    ```
 
-2. **Set up the backend**
+2. **Install all dependencies (Monorepo)**
    ```bash
+   # Install root dependencies
+   npm install
+   
+   # Install backend dependencies
    cd backend
    npm install
-   cp .env.example .env
-   # Configure your environment variables
-   npx prisma generate
-   npx prisma db push
-   npm run dev
+   
+   # Install frontend dependencies
+   cd ../frontend
+   npm install
+   
+   # Or use the convenience script (if available)
+   npm run install:all
    ```
 
-3. **Set up the frontend**
+3. **Set up environment variables**
    ```bash
-   cd frontend
-   npm install
-   cp .env.example .env
-   # Configure your environment variables
+   # Backend environment
+   cd backend
+   cp env.example .env
+   # Configure your database and JWT settings
+   
+   # Frontend environment
+   cd ../frontend
+   cp env.example .env.local
+   # Configure your API URL
+   ```
+
+4. **Set up the database**
+   ```bash
+   cd backend
+   # Run the database setup script
+   npm run setup:db
+   # Or manually run the SQL scripts
+   ```
+
+5. **Start development servers**
+   ```bash
+   # Start both frontend and backend
    npm run dev
+   
+   # Or start individually
+   npm run dev:backend    # Backend on http://localhost:3001
+   npm run dev:frontend   # Frontend on http://localhost:3000
    ```
 
 ## 📚 Learning Path
