@@ -16,6 +16,7 @@ dotenv.config();
 
 // Import routes
 import workerRoutes from './routes/workers';
+import authRoutes from './routes/auth';
 
 // Import middleware
 // import { errorHandler } from './middleware/errorHandler';
@@ -63,13 +64,20 @@ app.get('/api', (req: Request, res: Response) => {
       workers: '/api/workers',
       'worker-register': '/api/workers/register',
       'worker-services': '/api/workers/services',
-      'worker-detail': '/api/workers/:id'
+      'worker-detail': '/api/workers/:id',
+      auth: '/api/auth',
+      'auth-register': '/api/auth/register',
+      'auth-login': '/api/auth/login',
+      'auth-profile': '/api/auth/profile'
     }
   });
 });
 
 // Worker routes
 app.use('/api/workers', workerRoutes);
+
+// Authentication routes
+app.use('/api/auth', authRoutes);
 
 // 404 handler
 app.use('*', (req: Request, res: Response) => {
