@@ -7,7 +7,7 @@ Our project uses a **monorepo structure** with separate package.json files for f
 ## 📁 **Directory Structure**
 
 ```
-contract-network/
+trabappo/
 ├── package.json              # Root workspace configuration
 ├── .gitignore               # Git ignore rules
 ├── README.md                # Project overview
@@ -34,10 +34,10 @@ contract-network/
 ### **Root package.json (Workspace)**
 ```json
 {
-  "name": "contract-network",
+  "name": "trabappo",
   "version": "1.0.0",
   "private": true,
-  "description": "Worker Registration Platform - Monorepo",
+  "description": "TrabAppo - Worker Platform for Argentina - Monorepo",
   "workspaces": [
     "backend",
     "frontend"
@@ -60,9 +60,9 @@ contract-network/
 ### **Backend package.json**
 ```json
 {
-  "name": "contract-network-backend",
+  "name": "trabappo-backend",
   "version": "1.0.0",
-  "description": "Backend API for Worker Registration Platform",
+  "description": "Backend API for TrabAppo Worker Platform",
   "main": "dist/index.js",
   "scripts": {
     "dev": "nodemon src/index.ts",
@@ -88,9 +88,9 @@ contract-network/
 ### **Frontend package.json**
 ```json
 {
-  "name": "contract-network-frontend",
+  "name": "trabappo-frontend",
   "version": "1.0.0",
-  "description": "Frontend for Worker Registration Platform",
+  "description": "Frontend for TrabAppo Worker Platform",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -157,7 +157,7 @@ contract-network/
 ```bash
 # Clone repository
 git clone <repo-url>
-cd contract-network
+cd trabappo
 
 # Install all dependencies
 npm run install:all

@@ -122,6 +122,13 @@ export class AuthController {
       });
     } catch (error) {
       console.error('Login error:', error);
+      if(error.statusCode === 401){
+        return res.status(401).json({
+          success: false,
+          error: error.message,
+          code: 'INVALID_CREDENTIALS'
+        });
+      }
       return res.status(500).json({
         success: false,
         error: 'Internal server error',

@@ -1,4 +1,4 @@
-# Worker Registration Platform - Argentina
+# TrabAppo - Worker Platform for Argentina
 
 A modern full-stack platform for registering and managing service workers (electricians, plumbers, house workers, etc.) in Argentina.
 
@@ -38,7 +38,7 @@ A modern full-stack platform for registering and managing service workers (elect
 ## 📁 Project Structure (Monorepo)
 
 ```
-contract-network/
+trabappo/
 ├── package.json              # Root workspace configuration
 ├── .gitignore               # Git ignore rules
 ├── README.md                # Project overview
@@ -135,7 +135,7 @@ docker run --name postgres -e POSTGRES_PASSWORD=password -p 5432:5432 -d postgre
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd contract-network
+   cd trabappo
    ```
 
 2. **Install all dependencies (Monorepo)**

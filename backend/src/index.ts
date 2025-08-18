@@ -1,5 +1,5 @@
 /**
- * @fileoverview Main server file for Worker Registration Platform Backend
+ * @fileoverview Main server file for TrabAppo Backend
  * @description Express.js server with TypeScript, middleware setup, and basic routing
  * @author Leandro Schmidt
  * @version 1.0.0
@@ -48,7 +48,7 @@ app.use(cookieParser()); // Parse cookies
 app.get('/health', (req: Request, res: Response) => {
   res.status(200).json({
     status: 'OK',
-    message: 'Worker Registration Platform API is running',
+    message: 'TrabAppo API is running',
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'development',
     version: '1.0.0'
@@ -58,7 +58,7 @@ app.get('/health', (req: Request, res: Response) => {
 // API Routes
 app.get('/api', (req: Request, res: Response) => {
   res.json({
-    message: 'Welcome to Worker Registration Platform API',
+    message: 'Welcome to TrabAppo API',
     version: '1.0.0',
     endpoints: {
       health: '/health',

@@ -2,7 +2,6 @@
 -- This script adds user authentication tables to our existing database
 
 -- Connect to the contract_network_db database
-\c contract_network_db;
 
 -- Create users table for authentication
 CREATE TABLE IF NOT EXISTS users (
